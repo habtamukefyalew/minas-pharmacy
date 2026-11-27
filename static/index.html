@@ -49,10 +49,10 @@
   <div class="login-card">
     <div style="font-size:40px;">💊</div>
     <h2 id="loginTitle" style="margin:6px 0;">ሚናስ ፋርማሲ (Minas Pharmacy)</h2>
-    <p style="color:#64748b;font-size:13px;margin-bottom:16px;">ወደ ሲስተሙ ለመግባት ይግቡ (admin / admin123)</p>
+    <p style="color:#64748b;font-size:13px;margin-bottom:16px;">ባለቤት: admin / minas2019  |  ካሸር: cashier / cash123</p>
     <input id="uBox" type="text" value="admin">
     <input id="pBox" type="password" placeholder="admin123">
-    <button type="button" onclick="if(document.getElementById('uBox').value.trim()==='admin'){if(document.getElementById('pBox').value.trim()==='admin123'){sessionStorage.setItem('pharm_ok','1');document.getElementById('loginGate').style.display='none';if(typeof loadAll==='function')loadAll();}else{alert('የተሳሳተ የይለፍ ቃል!');}}else{alert('የተሳሳተ የተጠቃሚ ስም!');}">🔐 ግባ (Login)</button>
+    <button type="button" onclick="loginWithRole()">🔐 ግባ (Login)</button>
     <div id="loginErr" style="color:#dc2626;font-size:13px;font-weight:bold;margin-top:10px;"></div>
   </div>
 </div>
@@ -456,3 +456,71 @@ loadAll = async function() {
 if (sessionStorage.getItem('pharm_ok') === '1') { loadAll(); }
 </script>
 
+
+
+<script id="minas-role-security">
+function applyRolePermissions() {
+  var role = sessionStorage.getItem('pharm_role') || 'owner';
+  var profitCard = document.getElementById('kpiProfit');
+  if (profitCard) {
+    profitCard.parentElement.style.display = (role === 'cashier') ? 'none' : 'block';
+  }
+  var tabs = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < tabs.length; i++) {
+    var txt = tabs[i].innerText;
+    if (role === 'cashier') {
+      if (txt.indexOf('የሽያጭ') !== -1) { tabs[i].style.display = 'none'; }
+      if (txt.indexOf('ስም ቀይር') !== -1) { tabs[i].style.display = 'none'; }
+    } else {
+      tabs[i].style.display = '';
+    }
+  }
+}
+
+function loginWithRole() {
+  var u = document.getElementById('uBox').value.trim().toLowerCase();
+  var p = document.getElementById('pBox').value.trim();
+  if (u === 'admin') {
+    if (p === 'minas2019' || p === 'admin123') {
+      sessionStorage.setItem('pharm_ok', '1');
+      sessionStorage.setItem('pharm_role', 'owner');
+      document.getElementById('loginGate').style.display = 'none';
+      applyRolePermissions();
+      if (typeof loadAll === 'function') { loadAll(); }
+      return;
+    }
+  }
+  if (u === 'cashier') {
+    if (p === 'cash123') {
+      sessionStorage.setItem('pharm_ok', '1');
+      sessionStorage.setItem('pharm_role', 'cashier');
+      document.getElementById('loginGate').style.display = 'none';
+      applyRolePermissions();
+      if (typeof loadAll === 'function') { loadAll(); }
+      return;
+    }
+  }
+  alert('⚠️ የተሳሳተ የተጠቃሚ ስም ወይም የይለፍ ቃል!');
+}
+
+var baseLoadAll = loadAll;
+loadAll = async function() {
+  await baseLoadAll();
+  var role = sessionStorage.getItem('pharm_role') || 'owner';
+  if (role === 'cashier') {
+    var rows = document.querySelectorAll('#medTableBody tr');
+    for (var i = 0; i < rows.length; i++) {
+      var tds = rows[i].querySelectorAll('td');
+      if (tds.length >= 8) {
+        tds.innerText = '***';
+        tds.innerHTML = '<span style="color:#64748b;font-size:12px;">🔒 የባለቤት ብቻ</span>';
+      }
+    }
+  }
+  applyRolePermissions();
+};
+
+if (sessionStorage.getItem('pharm_ok') === '1') {
+  applyRolePermissions();
+}
+</script>

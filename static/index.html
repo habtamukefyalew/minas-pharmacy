@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ሚናስ ፋርማሲ (Minas Pharmacy)</title>
+<title>Minas Medicine and M/D Wholesale</title>
 <style>
   * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
   body { margin: 0; background: #f1f5f9; color: #1e293b; }
@@ -48,7 +48,7 @@
 <div id="loginGate">
   <div class="login-card">
     <div style="font-size:40px;">💊</div>
-    <h2 id="loginTitle" style="margin:6px 0;">ሚናስ ፋርማሲ (Minas Pharmacy)</h2>
+    <h2 id="loginTitle" style="margin:6px 0;">Minas Medicine and M/D Wholesale</h2>
     <p style="color:#64748b;font-size:13px;margin-bottom:16px;">ባለቤት: admin / minas2019  |  ካሸር: cashier / cash123</p>
     <input id="uBox" type="text" value="admin">
     <input id="pBox" type="password" placeholder="admin123">
@@ -58,7 +58,7 @@
 </div>
 
 <div class="top-nav">
-  <div class="brand" id="brandHeader">💊 ሚናስ ፋርማሲ (Minas Pharmacy) <span>ዘመናዊ የፋርማሲና ክሊኒክ አስተዳደር ሲስተም</span></div>
+  <div class="brand" id="brandHeader">💊 Minas Medicine and M/D Wholesale <span>ዘመናዊ የፋርማሲና ክሊኒክ አስተዳደር ሲስተም</span></div>
   <div class="nav-tabs">
     <button type="button" class="tab-btn active" onclick="switchPanel('secPos', this)">🛒 ፈጣን ሽያጭ (POS)</button>
     <button type="button" class="tab-btn" onclick="switchPanel('secInv', this)">💊 መድኃኒት ክምችት and Expiry</button>
@@ -149,7 +149,7 @@
 <div id="receiptModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);align-items:center;justify-content:center;z-index:2000;">
   <div class="receipt-box">
     <div style="text-align:center;border-bottom:2px dashed #0f172a;padding-bottom:10px;margin-bottom:12px;">
-      <h3 id="receiptTitle" style="margin:0;">ሚናስ ፋርማሲ (Minas Pharmacy)</h3>
+      <h3 id="receiptTitle" style="margin:0;">Minas Medicine and M/D Wholesale</h3>
       <small>የሽያጭ ደረሰኝ (Official Sales Receipt)</small>
     </div>
     <div id="receiptContent" style="font-size:13.5px;line-height:1.7;"></div>
@@ -191,7 +191,7 @@ function applyBrand() {
 }
 
 function renameBrand() {
-  var cur = localStorage.getItem('pharm_name') || 'ሚናስ ፋርማሲ (Minas Pharmacy)';
+  var cur = localStorage.getItem('pharm_name') || 'Minas Medicine and M/D Wholesale';
   var next = prompt('አዲሱን የፋርማሲ ወይም የክሊኒክ ስም ያስገቡ፦', cur);
   if (next) {
     if (next.trim().length > 0) {
@@ -399,7 +399,7 @@ loadAll();
 
 <script id="pharmacy-print-addon">
 function printSection(secId, reportTitle) {
-  var brand = localStorage.getItem('pharm_name') || 'ሚናስ ፋርማሲ (Minas Pharmacy)';
+  var brand = localStorage.getItem('pharm_name') || 'Minas Medicine and M/D Wholesale';
   var sec = document.getElementById(secId);
   if (!sec) { return; }
   var tbl = sec.querySelector('table');
@@ -417,7 +417,7 @@ function printSection(secId, reportTitle) {
 }
 
 function printRx(name, phone, age, diag, presc, vdate) {
-  var brand = localStorage.getItem('pharm_name') || 'ሚናስ ፋርማሲ (Minas Pharmacy)';
+  var brand = localStorage.getItem('pharm_name') || 'Minas Medicine and M/D Wholesale';
   var w = window.open('', '_blank', 'width=520,height=620');
   w.document.write('<html><head><title>Medical Prescription</title>');
   w.document.write('<style>body{font-family:"Segoe UI",sans-serif;padding:26px;color:#0f172a}.box{border:2px solid #0284c7;border-radius:10px;padding:20px}h2{margin:0;color:#0369a1;text-align:center}.sub{text-align:center;font-size:12.5px;color:#475569;border-bottom:1.5px dashed #94a3b8;padding-bottom:10px;margin-bottom:14px}.row{margin-bottom:9px;font-size:14px}.rx{background:#f0f9ff;padding:12px;border-left:4px solid #0284c7;margin-top:12px;font-size:14.5px;font-weight:600}.sign{margin-top:28px;text-align:right;font-size:13px}</style>');
@@ -527,3 +527,4 @@ if (sessionStorage.getItem('pharm_ok') === '1') {
   applyRolePermissions();
 }
 </script>
+

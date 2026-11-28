@@ -49,9 +49,9 @@
   <div class="login-card">
     <div style="font-size:40px;">💊</div>
     <h2 id="loginTitle" style="margin:6px 0;">Minas Medicine and M/D Wholesale</h2>
-    <p style="color:#64748b;font-size:13px;margin-bottom:16px;">ባለቤት: Eshetu / minas2019  |  ካሸር: cashier / cash123</p>
-    <input id="uBox" type="text" value="Eshetu">
-    <input id="pBox" type="password" placeholder="admin123">
+    <p style="color:#64748b;font-size:13px;margin-bottom:16px;">ወደ ሲስተሙ ለመግባት የተጠቃሚ ስምና የይለፍ ቃል ያስገቡ</p>
+    <input id="uBox" type="text" value="" placeholder="የተጠቃሚ ስም (Username)">
+    <input id="pBox" type="password" placeholder="የይለፍ ቃል (Password)">
     <button type="button" onclick="loginWithRole()">🔐 ግባ (Login)</button>
     <div id="loginErr" style="color:#dc2626;font-size:13px;font-weight:bold;margin-top:10px;"></div>
   </div>
@@ -519,3 +519,4 @@ if (sessionStorage.getItem('pharm_ok') === '1') {
   applyRolePermissions();
 }
 </script>
+

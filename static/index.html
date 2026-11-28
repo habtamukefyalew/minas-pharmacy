@@ -49,8 +49,8 @@
   <div class="login-card">
     <div style="font-size:40px;">💊</div>
     <h2 id="loginTitle" style="margin:6px 0;">Minas Medicine and M/D Wholesale</h2>
-    <p style="color:#64748b;font-size:13px;margin-bottom:16px;">ባለቤት: admin / minas2019  |  ካሸር: cashier / cash123</p>
-    <input id="uBox" type="text" value="admin">
+    <p style="color:#64748b;font-size:13px;margin-bottom:16px;">ባለቤት: Eshetu / minas2019  |  ካሸር: cashier / cash123</p>
+    <input id="uBox" type="text" value="Eshetu">
     <input id="pBox" type="password" placeholder="admin123">
     <button type="button" onclick="loginWithRole()">🔐 ግባ (Login)</button>
     <div id="loginErr" style="color:#dc2626;font-size:13px;font-weight:bold;margin-top:10px;"></div>
@@ -461,6 +461,9 @@ if (sessionStorage.getItem('pharm_ok') === '1') { loadAll(); }
 
 
 
+
+
+
 <script id="minas-role-security">
 function applyRolePermissions() {
   var role = sessionStorage.getItem('pharm_role') || 'owner';
@@ -483,8 +486,8 @@ function applyRolePermissions() {
 function loginWithRole() {
   var u = document.getElementById('uBox').value.trim().toLowerCase();
   var p = document.getElementById('pBox').value.trim();
-  if (u === 'admin') {
-    if (p === 'minas2019' || p === 'admin123') {
+  if (u === 'eshetu') {
+    if (p === 'minas2019') {
       sessionStorage.setItem('pharm_ok', '1');
       sessionStorage.setItem('pharm_role', 'owner');
       document.getElementById('loginGate').style.display = 'none';
@@ -509,17 +512,6 @@ function loginWithRole() {
 var baseLoadAll = loadAll;
 loadAll = async function() {
   await baseLoadAll();
-  var role = sessionStorage.getItem('pharm_role') || 'owner';
-  if (role === 'cashier') {
-    var rows = document.querySelectorAll('#medTableBody tr');
-    for (var i = 0; i < rows.length; i++) {
-      var tds = rows[i].querySelectorAll('td');
-      if (tds.length >= 8) {
-        tds.innerText = '***';
-        tds.innerHTML = '<span style="color:#64748b;font-size:12px;">🔒 የባለቤት ብቻ</span>';
-      }
-    }
-  }
   applyRolePermissions();
 };
 
@@ -527,4 +519,3 @@ if (sessionStorage.getItem('pharm_ok') === '1') {
   applyRolePermissions();
 }
 </script>
-

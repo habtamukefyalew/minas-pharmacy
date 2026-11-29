@@ -75,7 +75,7 @@ def seed_initial_data():
 
 seed_initial_data()
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def root():
     if os.path.exists("static/index.html"):
         return FileResponse("static/index.html")
